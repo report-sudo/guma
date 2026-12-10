@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REPORT - Support</title>
+  <style>
+    :root {
+      --bg-dark: #0c1421;
+      --card-bg: #131f33;
+      --input-bg: #1c2b45;
+      --border-color: #2c3e50;
+      --teal-primary: #1abc9c;
+      --teal-dark: #148f77;
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 30px;
+    }
+
+    .navbar {
+      width: 100%;
+      max-width: 480px;
+      background-color: #09101a;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--text-white);
+    }
+
+    .brand span {
+      color: var(--teal-primary);
+    }
+
+    .badge-247 {
+      background-color: var(--input-bg);
+      color: var(--teal-primary);
+      border: 1px solid var(--teal-primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 14px;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .lang-btn {
+      background-color: var(--card-bg);
+      color: var(--text-white);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background-color: var(--teal-primary);
+      color: #09101a;
+      border-color: var(--teal-primary);
+      font-weight: 800;
+    }
+
+    .form-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-white);
+    }
+
+    .form-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--teal-primary);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .toggle-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--bg-dark);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .toggle-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .toggle-btn.active {
+      background-color: var(--teal-primary);
+      color: #09101a;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .req {
+      color: var(--teal-primary);
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .country-code {
+      background-color: var(--input-bg);
+      color: var(--text-white);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-white);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--teal-primary);
+    }
+
+    .pass-wrapper {
+      position: relative;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--teal-primary);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--teal-primary);
+      color: #09101a;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--teal-dark);
+      color: var(--text-white);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .refresh-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status-success {
+      background-color: rgba(26, 188, 156, 0.15);
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+    }
+
+    .status-error {
+      background-color: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+    }
+
+    .status-msg strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="brand">RE<span>PORT</span></div>
+    <div class="badge-247">REPORT 24/7</div>
+  </div>
+
+  <div class="container">
+    <div class="lang-grid">
+      <button class="lang-btn active" onclick="setLang('am', this)">አማርኛ</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button class="lang-btn" onclick="setLang('om', this)">Afaan Oromoo</button>
+      <button class="lang-btn" onclick="setLang('so', this)">Soomaali</button>
+    </div>
+
+    <div class="form-card">
+      <div class="form-title" id="t-title">REPORT / ሪፖርት</div>
+      <div class="form-subtitle">REPORT CUSTOMER SUPPORT</div>
+
+      <div class="toggle-box">
+        <button type="button" class="toggle-btn active" id="btnPhoneMode" onclick="switchMode('phone')">📱 በስልክ (Phone)</button>
+        <button type="button" class="toggle-btn" id="btnEmailMode" onclick="switchMode('email')">✉️ በኢሜል (Email)</button>
+      </div>
+
+      <form id="reportForm">
+        <div class="form-group" id="phoneGroup">
+          <label id="t-phone-lbl">ስልክ ቁጥር (Phone Number) <span class="req">(ግዴታ)</span></label>
+          <div class="phone-row">
+            <div class="country-code">+251</div>
+            <input type="tel" id="phoneInput" placeholder="912345678" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="t-email-lbl">ኢሜል (Email) <span id="emailOptText" style="color:#94a3b8;">(አማራጭ)</span></label>
+          <input type="email" id="emailInput" placeholder="ለምሳሌ: user@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label id="t-pin-lbl">የይለፍ ቃል (Account PIN / Password)</label>
+          <div class="pass-wrapper">
+            <input type="password" id="pinInput" placeholder="የይለፍ ቃል ያስገቡ" />
+            <button type="button" class="toggle-pass" onclick="togglePassword()" id="showPassBtn">አሳይ</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="t-issue-lbl">የችግር አይነት (Issue Type)</label>
+          <select id="issueType">
+            <option value="ዲፖዚት አልገባም (Deposit Issue)">ዲፖዚት አልገባም (Deposit Issue)</option>
+            <option value="ዊዝድሮው ዘገየ (Withdrawal Issue)">ዊዝድሮው ዘገየ (Withdrawal Issue)</option>
+            <option value="የአካውንት ችግር (Account / Login Issue)">የአካውንት ችግር (Account / Login Issue)</option>
+            <option value="የጨዋታ/ቲኬት ሪፖርት (Bet / Ticket Issue)">የጨዋታ/ቲኬት ሪፖርት (Bet / Ticket Issue)</option>
+            <option value="ሌላ (Other)">ሌላ (Other)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label id="t-tx-lbl">የብር መጠን እና የትራንዛክሽን ቁጥር (Amount & Tx ID)</label>
+          <input type="text" id="txInput" placeholder="ለምሳሌ: 500 ETB - FT2609XXXX" />
+        </div>
+
+        <div class="form-group">
+          <label id="t-desc-lbl">ተጨማሪ ማብራሪያ (Description)</label>
+          <textarea id="descInput" rows="3" placeholder="ችግሩን በአጭሩ እዚህ ይግለጹ..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">ላክ (SUBMIT REPORT)</button>
+        <div id="statusMsg" class="status-msg"></div>
+        <a class="refresh-link" onclick="location.reload()">Refresh</a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKEPATLmz56BxfZV_eLDQEKROKK2KliWQrq2cdkbxXADGgfJEnH-KU5VFgexS8o2he/exec";
+
+    function switchMode(mode) {
+      const btnPhone = document.getElementById('btnPhoneMode');
+      const btnEmail = document.getElementById('btnEmailMode');
+      const phoneInput = document.getElementById('phoneInput');
+      const emailInput = document.getElementById('emailInput');
+      const emailOptText = document.getElementById('emailOptText');
+
+      if (mode === 'phone') {
+        btnPhone.classList.add('active');
+        btnEmail.classList.remove('active');
+        phoneInput.required = true;
+        emailInput.required = false;
+        emailOptText.textContent = "(አማራጭ)";
+      } else {
+        btnEmail.classList.add('active');
+        btnPhone.classList.remove('active');
+        phoneInput.required = false;
+        emailInput.required = true;
+        emailOptText.textContent = "(ግዴታ)";
+      }
+    }
+
+    function togglePassword() {
+      const pinInput = document.getElementById('pinInput');
+      const btn = document.getElementById('showPassBtn');
+      if (pinInput.type === 'password') {
+        pinInput.type = 'text';
+        btn.textContent = 'ደብቅ';
+      } else {
+        pinInput.type = 'password';
+        btn.textContent = 'አሳይ';
+      }
+    }
+
+    const translations = {
+      am: {
+        title: "REPORT / ሪፖርት",
+        phone: "ስልክ ቁጥር (Phone Number)",
+        email: "ኢሜል (Email)",
+        pin: "የይለፍ ቃል (Account PIN / Password)",
+        issue: "የችግር አይነት (Issue Type)",
+        tx: "የብር መጠን እና የትራንዛክሽን ቁጥር (Amount & Tx ID)",
+        desc: "ተጨማሪ ማብራሪያ (Description)",
+        submit: "ላክ (SUBMIT REPORT)"
+      },
+      en: {
+        title: "REPORT",
+        phone: "Phone Number",
+        email: "Email Address",
+        pin: "Account PIN / Password",
+        issue: "Issue Type",
+        tx: "Amount & Transaction ID",
+        desc: "Description",
+        submit: "SUBMIT REPORT"
+      },
+      om: {
+        title: "GABAASA / REPORT",
+        phone: "Lakkoofsa Bilbilaa (Phone)",
+        email: "Imeelii (Email)",
+        pin: "Jecha Darbii (Account PIN)",
+        issue: "Gosa Rakkoo (Issue Type)",
+        tx: "Hanga Maallaqaa fi Tx ID",
+        desc: "Ibsa Dabalataa (Description)",
+        submit: "ERGI (SUBMIT REPORT)"
+      },
+      so: {
+        title: "WARBIXIN / REPORT",
+        phone: "Lambarka Telefoonka",
+        email: "Iimaylka (Email)",
+        pin: "Lambarka Sirta (Account PIN)",
+        issue: "Nooca Dhibaatada",
+        tx: "Cadadka Lacagta & Tx ID",
+        desc: "Faahfaahin Dheeraad ah",
+        submit: "DIR (SUBMIT REPORT)"
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = translations[lang];
+      document.getElementById('t-title').textContent = t.title;
+      document.getElementById('t-phone-lbl').firstChild.textContent = t.phone + " ";
+      document.getElementById('t-email-lbl').firstChild.textContent = t.email + " ";
+      document.getElementById('t-pin-lbl').textContent = t.pin;
+      document.getElementById('t-issue-lbl').textContent = t.issue;
+      document.getElementById('t-tx-lbl').textContent = t.tx;
+      document.getElementById('t-desc-lbl').textContent = t.desc;
+      document.getElementById('submitBtn').textContent = t.submit;
+    }
+
+    document.getElementById('reportForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      const phoneVal = document.getElementById('phoneInput').value.trim();
+      const phone = phoneVal ? "+251" + phoneVal : "N/A";
+      const email = document.getElementById('emailInput').value.trim() || "N/A";
+      const pin = document.getElementById('pinInput').value.trim() || "N/A";
+      const issue = document.getElementById('issueType').value;
+      const tx = document.getElementById('txInput').value.trim() || "N/A";
+      const desc = document.getElementById('descInput').value.trim() || "N/A";
+
+      const ticketId = "RP-" + Math.floor(100000 + Math.random() * 900000);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "በመላክ ላይ... (Sending...)";
+      statusMsg.style.display = "none";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ticketId,
+            phone,
+            email,
+            pin,
+            issue,
+            tx,
+            desc
+          })
+        });
+
+        statusMsg.className = "status-msg status-success";
+        statusMsg.innerHTML =
+          `✅ <strong>ሪፖርትዎ በተሳካ ሁኔታ ተመዝግቧል!</strong><br>` +
+          `• <strong>የሪፖርት ቁጥር (Ticket ID):</strong> ${ticketId}<br>` +
+          `• <strong>ስልክ:</strong> ${phone}<br>` +
+          `• <strong>ኢሜል:</strong> ${email}`;
+
+        statusMsg.style.display = "block";
+        document.getElementById('reportForm').reset();
+      } catch (err) {
+        statusMsg.className = "status-msg status-error";
+        statusMsg.textContent = "❌ ስህተት ተፈጥሯል! የ Web App URL ያረጋግጡ።";
+        statusMsg.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ላክ (SUBMIT REPORT)";
+      }
+    });
+  </script>
+</body>
+</html>
